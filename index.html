@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cocina de Alejandro</title>
+<meta name="claude:search" content="Blog de recetas caseras con aspecto de cuaderno de cocina: papel cuadriculado, notas manuscritas en tinta azul, pósits, cinta adhesiva, subrayados con fluorescente y dibujos a bolígrafo. Tiene un pósit para decidir qué cocinar según el tiempo, índice de recetas con buscador, recetas con raciones y molde ajustables, ingredientes y pasos que se tachan y modo cocina con temporizador. Incluye Cooking lab live, un diario de laboratorio con cuenta atrás de una receta en marcha.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE a real kitchen notebook: warm, personal, a bit messy but legible
+   IDEA a squared notebook with taped recipe cards, post-its and pen notes in the margins
+   PICTURE pen doodles for each kind of dish, the post-it picker and the live lab card
+   COLOUR white squared paper, fountain-pen blue, margin red, highlighter yellow, washi tapes
+   TYPE Caveat for handwriting, Newsreader for reading, Special Elite for typed labels
+   LAYOUT laptop: two columns (picker + entries | lab card), index below; phone: one column */
+:root{color-scheme:light dark;--paper:light-dark(#fdfcf8,#1c1b19);--grid:light-dark(#e2eaf2,#2a2b2c);--ink:light-dark(#24211d,#ece7dd);--mute:light-dark(#6d675e,#a39d92);--pen:light-dark(#22409c,#9ab6ff);--red:light-dark(#c8352a,#ff8170);--hl:light-dark(#fff27a,#5c5418);--note:light-dark(#ffe98f,#4f4618);--card:light-dark(#ffffff,#262421);--line:light-dark(#d3e0ee,#35383c);--t1:light-dark(#8fd3c9b0,#3f7d76b0);--t2:light-dark(#f4a9b8b0,#8a4a57b0);--t3:light-dark(#f2c55cb0,#8a6d24b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--pen);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+.page{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px) 0 calc(max(4vw,16px) + 26px);position:relative}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:max(4vw,16px);width:2px;background:var(--red);opacity:.55}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-weight:500}
+.tw{font-family:"Special Elite","Courier New",monospace;font-size:15px;color:var(--mute)}
+.mk{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);padding:0 4px}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-13px;left:calc(50% - 50px);width:100px;height:26px;background:var(--t,var(--t1));transform:rotate(-3deg);z-index:2}
+.doo{width:64px;height:48px;color:var(--pen);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<div class="page">
+
+<style>
+.mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:34px 0 10px}
+.mast .logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.mast .logo b{font-family:Caveat,cursive;font-size:clamp(46px,7vw,66px);font-weight:700;line-height:.9;color:var(--ink)}
+.mast .logo .doo{width:76px;height:56px;color:var(--red)}
+.mast .sub{margin:6px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{font-family:Caveat,cursive;font-size:24px;font-weight:700;text-decoration:none;color:var(--ink);padding:6px 16px 4px;border-radius:10px 10px 0 0;background:var(--c);border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{border-bottom-color:var(--ink);transform:translateY(-3px)}
+</style>
+<header class="mast">
+  <div>
+    <a class="logo" href="#"><svg class="doo" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M10 40h44"/><path d="M14 40c0-12 8-20 18-20s18 8 18 20"/><path d="M32 20v-4M26 12c2-3 2-5 0-8M34 12c2-3 2-5 0-8M42 12c2-3 2-5 0-8"/></g></svg><b>La cocina de Alejandro</b></a>
+    <p class="sub tw">Recetas de casa, apuntes y pruebas · desde 2026</p>
+  </div>
+  <nav class="tabs"><a href="#" data-n="home" style="--c:var(--t3)">Portada</a><a href="#recetas" data-n="recetas" style="--c:var(--t1)">Recetas</a><a href="#lab" data-n="lab" style="--c:var(--t2)">Cooking lab live</a></nav>
+</header>
+
+<main id="home">
+<style>
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;padding:28px 0 10px;align-items:start}
+.postit{background:var(--note);padding:26px 24px 22px;transform:rotate(-1deg);box-shadow:0 1px 0 rgba(0,0,0,.08),6px 10px 14px -10px rgba(0,0,0,.35)}
+.postit h2{font-family:Caveat,cursive;font-size:42px;font-weight:700;color:var(--ink);line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0}
+.opts button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;border:0;background:none;font-family:Caveat,cursive;font-size:25px;color:var(--ink)}
+.opts button::before{content:"";width:20px;height:20px;border:2px solid var(--ink);border-radius:3px 5px 3px 4px;flex:none}
+.opts button[aria-pressed=true]::before{content:"✗";display:grid;place-items:center;color:var(--red);font:700 22px/1 Caveat,cursive}
+.res{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.res .arrow{width:56px;height:30px;color:var(--red);flex:none}
+.res a.t{font-family:Caveat,cursive;font-size:36px;font-weight:700;line-height:1;color:var(--pen)}
+.res .tw{display:block;margin-top:4px;color:var(--ink)}
+.res button{min-height:40px;border:0;background:none;font-family:Caveat,cursive;font-size:23px;color:var(--red);text-decoration:underline;text-underline-offset:4px;padding:0}
+.ent-h{font-family:Caveat,cursive;font-size:38px;font-weight:700;margin:42px 0 6px}
+.feed article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:14px 0}
+.feed .date{font-family:"Special Elite",monospace;font-size:14px;text-align:center;background:var(--card);border:1px solid var(--line);padding:6px 8px;height:max-content;transform:rotate(-2deg);min-width:62px}
+.feed .date b{display:block;font-size:24px;font-family:Newsreader,serif;line-height:1}
+.feed .k{font-size:15px}
+.feed h3{font-size:24px;margin:2px 0 4px}
+.feed h3 a{color:var(--ink);text-decoration:none}
+.feed h3 a:hover{text-decoration:underline}
+.feed p{margin:0}
+.labcard{background:var(--card);padding:22px 20px 20px;box-shadow:0 1px 0 rgba(0,0,0,.06),4px 8px 16px -10px rgba(0,0,0,.3);transform:rotate(1.2deg);--t:var(--t2)}
+.labcard .top{display:flex;gap:12px;align-items:center}
+.labcard h2{font-family:Caveat,cursive;font-size:34px;font-weight:700;line-height:1}
+.labcard .now{font-size:26px;margin:10px 0 2px;line-height:1.1}
+.labcard .cd{margin:12px 0;padding:10px 0;border-top:1px dashed var(--mute);border-bottom:1px dashed var(--mute)}
+.labcard .cd b{display:block;font-family:Caveat,cursive;font-size:44px;line-height:1;color:var(--red)}
+.labcard a{font-family:Caveat,cursive;font-size:24px;font-weight:700}
+.side .note2{margin-top:30px;transform:rotate(-1.5deg);font-size:24px;line-height:1.25}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hgrid">
+  <div>
+    <div class="postit">
+      <h2>¿Qué cocino hoy?</h2>
+      <div class="opts" id="pt" role="group" aria-label="Tiempo"><button data-v="60" aria-pressed="true">menos de 1 hora</button><button data-v="480">tengo la tarde</button><button data-v="99999">sin prisa</button></div>
+      <div class="opts" id="pk" role="group" aria-label="Tipo"><button data-v="all" aria-pressed="true">me da igual</button><button data-v="dulce">algo dulce</button><button data-v="salado">algo salado</button></div>
+      <div class="res" id="res"></div>
+    </div>
+    <h2 class="ent-h"><span class="mk">Últimas entradas</span></h2>
+    <div class="feed" id="feed"></div>
+  </div>
+  <aside class="side">
+    <div class="labcard tape" id="labcard"></div>
+    <p class="note2 hand">Aquí apunto lo que cocino en casa. Lo que sale bien va al recetario; lo que aún estoy probando, al lab.</p>
+  </aside>
+</div>
+
+<style>
+.idxh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:48px 0 10px}
+.idxh h2{font-family:Caveat,cursive;font-size:48px;font-weight:700;line-height:1}
+.srch{flex:1 1 260px;max-width:400px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink)}
+.srch input{flex:1;min-height:46px;border:0;background:transparent;font-family:Caveat,cursive;font-size:26px;color:var(--pen);outline:none}
+.srch input::placeholder{color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:4px 20px;margin:4px 0 8px}
+.cats button{min-height:40px;padding:0 2px;border:0;background:none;font-family:Caveat,cursive;font-size:25px;color:var(--mute)}
+.cats button[aria-pressed=true]{color:var(--ink);font-weight:700;border-radius:50%;box-shadow:0 0 0 2px var(--red);padding:0 12px}
+.idxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px 44px}
+.grp{display:flex;align-items:center;gap:10px;margin:22px 0 2px}
+.grp h3{font-family:Caveat,cursive;font-size:32px;font-weight:700}
+.idx{list-style:none;margin:0;padding:0}
+.idx a{display:flex;align-items:baseline;gap:8px;padding:6px 0;color:var(--ink);text-decoration:none}
+.idx a:hover .n{background:var(--hl)}
+.idx .d{flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-6px)}
+.idx .m{white-space:nowrap}
+.idx .new{font-family:Caveat,cursive;font-size:22px;color:var(--red);font-weight:700;transform:rotate(-6deg);display:inline-block}
+.smp{margin:28px 0 0;font-size:24px}
+</style>
+<section id="recetas">
+  <div class="idxh">
+    <h2>Índice de recetas</h2>
+    <label class="srch"><span class="tw">buscar:</span><input id="q" type="search" placeholder="manzana, gambas…" autocomplete="off" aria-label="Buscar por plato o ingrediente"></label>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Categorías"></div>
+  <div class="idxg" id="idx"></div>
+</section>
+</main>
+
+<style>
+.det{padding:16px 0 10px}
+.back{display:inline-block;padding:10px 0;font-family:Caveat,cursive;font-size:25px;font-weight:700}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:8px 0 6px}
+.dhead .doo{width:96px;height:72px}
+.det h1{font-size:clamp(36px,5.5vw,54px);letter-spacing:-.015em}
+.lead{font-size:30px;line-height:1.15;margin:8px 0 10px;max-width:30em}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;margin-top:22px}
+.card{background:var(--card);padding:30px 22px 22px;background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-size:100% 2px,100% 100%;background-position:0 70px,0 6px;background-repeat:no-repeat,repeat;box-shadow:0 1px 0 rgba(0,0,0,.06),4px 8px 16px -10px rgba(0,0,0,.3);--t:var(--t3)}
+.card h2{font-family:Caveat,cursive;font-size:34px;font-weight:700;line-height:1;height:32px;margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:none;font-size:22px;line-height:1}
+.step output{font-family:Caveat,cursive;font-size:38px;font-weight:700;min-width:2ch;text-align:center;color:var(--pen);line-height:1}
+.molds{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+.molds button{min-height:36px;padding:0 6px;border:0;background:none;font-family:Caveat,cursive;font-size:23px;color:var(--mute);white-space:nowrap}
+.molds button[aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:0 0 0 2px var(--red);border-radius:50%}
+.moldn{margin:4px 0 0;font-size:24px;line-height:1.2}
+.ig{font-family:Caveat,cursive;font-size:26px;font-weight:700;color:var(--red);margin:8px 0 0;line-height:32px}
+.ings{list-style:none;margin:0;padding:0}
+.ings label{display:grid;grid-template-columns:22px 5.2em minmax(0,1fr);gap:8px;align-items:center;min-height:32px;line-height:1.2;cursor:pointer;font-size:17px}
+.ings input{appearance:none;width:18px;height:18px;margin:0;border:2px solid var(--ink);border-radius:3px 5px 3px 4px;display:grid;place-items:center}
+.ings input:checked::after{content:"✓";font:700 20px/1 Caveat,cursive;color:var(--red)}
+.ings .q{text-align:right;font-family:Caveat,cursive;font-size:24px;font-weight:700;color:var(--pen);white-space:nowrap}
+.ings input:checked~span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;opacity:.6}
+.prep{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.prep h2{font-family:Caveat,cursive;font-size:44px;font-weight:700}
+.cookb{min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:var(--hl);font-family:Caveat,cursive;font-size:26px;font-weight:700}
+.steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 10px;padding:12px 8px 12px 0;cursor:pointer;border-radius:4px}
+.steps li::before{content:counter(s);width:40px;height:40px;display:grid;place-items:center;font:700 28px/1 Caveat,cursive;color:var(--red);border:2px solid var(--red);border-radius:52% 48% 55% 45%/50% 55% 45% 50%}
+.steps li.now{background:color-mix(in oklab,var(--hl) 55%,transparent)}
+.steps li.done{opacity:.55}
+.steps li.done::before{content:"✓"}
+.steps li.done h3{text-decoration:line-through;text-decoration-color:var(--red)}
+.steps h3{font-size:21px}
+.steps p{margin:2px 0 0}
+.tm{font-family:"Special Elite",monospace;font-size:14px;color:var(--red)}
+.lognote{background:var(--card);padding:26px 22px 18px;margin:34px 0 0;transform:rotate(-.8deg);box-shadow:4px 8px 16px -10px rgba(0,0,0,.3);--t:var(--t1)}
+.lognote h3{font-family:Caveat,cursive;font-size:32px;font-weight:700;margin-bottom:6px}
+.lognote ul{margin:0;padding-left:20px}
+.lognote li{font-family:Caveat,cursive;font-size:23px;line-height:1.25;color:var(--pen);margin:4px 0}
+.wow{position:relative;margin:34px 0 0;padding:26px 22px 20px;background:var(--card);border:3px solid var(--red);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 8px 16px -10px rgba(0,0,0,.3)}
+.wow .stamp{position:absolute;top:-24px;right:18px;font:700 40px/1 Caveat,cursive;color:var(--red);background:var(--hl);padding:2px 14px 4px;transform:rotate(6deg)}
+.wow h3{font-family:Caveat,cursive;font-size:32px;font-weight:700;color:var(--red);line-height:1.05;margin:0 0 6px;padding-right:90px}
+.wow p{margin:0}
+.wowl{display:block;margin-top:6px;font-family:Caveat,cursive;font-size:22px;color:var(--red);font-weight:700}
+.idx .w{font-family:Caveat,cursive;font-size:19px;color:var(--red);font-weight:700}
+.tipn{background:var(--note);padding:18px 20px;margin:26px 0 0 20px;transform:rotate(1.2deg);font-size:24px;line-height:1.25;color:var(--ink);box-shadow:4px 8px 14px -10px rgba(0,0,0,.35)}
+@media(max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="detail" class="det" hidden>
+  <a class="back" href="#recetas">← volver al índice</a>
+  <p class="tw" id="dcat" style="margin:6px 0 0"></p>
+  <div class="dhead"><h1 id="dt"></h1><span id="ddoo"></span></div>
+  <p class="lead hand" id="dd"></p>
+  <p class="tw" id="df" style="color:var(--ink)"></p>
+  <div class="dgrid">
+    <div class="card tape">
+      <h2>Ingredientes</h2>
+      <div class="ctl"><div class="step" id="stepw"><button id="minus" aria-label="Menos">−</button><output id="sv"></output><button id="plus" aria-label="Más">+</button></div><span class="hand" id="svl" style="font-size:24px"></span></div>
+      <div class="molds" id="molds"></div>
+      <p class="moldn hand" id="mold"></p>
+      <div id="ings"></div>
+    </div>
+    <div>
+      <div class="prep"><h2>Cómo se hace</h2><button class="cookb" id="cookbtn">Modo cocina →</button></div>
+      <p class="hand" style="font-size:22px;margin:0">(toca un paso para tacharlo)</p>
+      <ol class="steps" id="steps"></ol>
+      <div id="wow"></div>
+      <p class="tipn hand" id="tip"></p>
+      <div id="notes"></div>
+    </div>
+  </div>
+</main>
+
+<style>
+.lab{padding:20px 0 10px}
+.lab h1{font-family:Caveat,cursive;font-size:clamp(52px,8vw,72px);font-weight:700;line-height:1}
+.live{color:var(--red);font-family:"Special Elite",monospace;font-size:15px}
+.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.lab .intro{font-size:26px;line-height:1.2;margin:6px 0 24px;max-width:28em}
+.lgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;align-items:start}
+.exph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.exph h2{font-size:40px}
+.track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:20px 0 10px;position:relative}
+.track::before{content:"";position:absolute;left:8px;right:8px;top:9px;border-top:2px dashed var(--mute)}
+.track span{position:relative;padding:28px 10px 0 0;font-family:Caveat,cursive;font-size:22px;line-height:1.05;color:var(--mute)}
+.track span::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);background:var(--paper)}
+.track span.done::before{background:var(--mute)}
+.track span.on{color:var(--ink);font-weight:700}
+.track span.on::before{background:var(--red);border-color:var(--red)}
+.day{font-family:Caveat,cursive;font-size:34px;font-weight:700;margin:30px 0 6px}
+.ent{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.ent time{font-family:"Special Elite",monospace;font-size:15px;padding-top:4px}
+.ent .k{font-family:Caveat,cursive;font-size:22px;color:var(--red);font-weight:700}
+.ent h3{font-size:22px;margin:0 0 4px}
+.ent p{margin:0}
+.data{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.data div{background:var(--card);border:1px solid var(--line);padding:4px 12px 6px;transform:rotate(-1deg)}
+.data div:nth-child(2n){transform:rotate(1.2deg)}
+.data dt{font-family:"Special Elite",monospace;font-size:13px;color:var(--mute)}
+.data dd{margin:0;font-family:Caveat,cursive;font-size:30px;font-weight:700;color:var(--pen);line-height:1}
+.timerbox{background:var(--note);padding:22px 20px;transform:rotate(-1.4deg);box-shadow:4px 8px 14px -10px rgba(0,0,0,.35)}
+.timerbox .lbl{font-family:Caveat,cursive;font-size:26px;font-weight:700}
+.timerbox b{display:block;font-family:Caveat,cursive;font-size:clamp(46px,7vw,60px);line-height:1;color:var(--red);margin:6px 0}
+.timerbox .nx{font-size:24px;line-height:1.2;margin:10px 0 0}
+.since{margin-top:20px;font-size:23px}
+@media(max-width:820px){.lgrid{grid-template-columns:minmax(0,1fr)}.lgrid aside{order:-1}}
+</style>
+<main id="lab" class="lab" hidden>
+  <p class="live">en marcha</p>
+  <h1>Cooking lab live</h1>
+  <p class="intro hand">El diario de lo que tengo fermentando o en el horno. Se escribe según pasa, con horas y cantidades.</p>
+  <div id="ltabs" class="cats" role="group" aria-label="Experimentos"></div>
+  <div class="lgrid">
+    <div id="exp"></div>
+    <aside><div class="timerbox" id="cd"></div><p class="since hand" id="since"></p></aside>
+  </div>
+</main>
+
+<footer style="padding:40px 0 34px;margin-top:40px;border-top:2px dashed var(--mute)"><p class="tw" style="margin:0">La cocina de Alejandro · cuaderno abierto desde diciembre de 2026</p></footer>
+</div>
+
+<style>
+.cook{position:fixed;inset:0;z-index:50;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(5vw,18px) max(16px,env(safe-area-inset-bottom));overflow:auto}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ctop button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);font-family:Caveat,cursive;font-size:24px;font-weight:700}
+.bar{height:6px;background:var(--line);margin:12px 0 0;border-radius:3px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:3px;transition:width .3s}
+.cbody{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:0 auto;width:100%;padding:24px 0}
+.cbody h2{font-family:Caveat,cursive;font-size:clamp(46px,7vw,66px);font-weight:700;color:var(--red);line-height:1;margin-bottom:14px}
+.cbody p{font-size:clamp(22px,2.8vw,28px);line-height:1.45;margin:0;background:var(--card);padding:18px 22px;box-shadow:4px 8px 16px -10px rgba(0,0,0,.3)}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.timer output{font-family:Caveat,cursive;font-size:clamp(64px,11vw,92px);font-weight:700;line-height:.9;color:var(--pen);margin-right:10px;font-variant-numeric:tabular-nums}
+.timer button,.cnav button{min-height:50px;padding:0 22px;border:2px solid var(--ink);background:var(--card);font-family:Caveat,cursive;font-size:26px;font-weight:700;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.timer #tgo,.cnav #cnext{background:var(--hl)}
+.done{font-family:Caveat,cursive;font-size:34px;color:var(--red);font-weight:700}
+.cnav{display:flex;gap:12px;justify-content:space-between}
+.cnav button{flex:1;max-width:260px;min-height:58px}
+.cnav button:disabled{opacity:.3}
+</style>
+<div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-label="Modo cocina">
+  <div class="ctop"><span class="tw" id="cnum" style="color:var(--ink)"></span><button id="cclose">Salir</button></div>
+  <div class="bar"><i id="cbar"></i></div>
+  <div class="cbody"><h2 id="ct"></h2><p id="cp"></p><div id="ctimer"></div></div>
+  <div class="cnav"><button id="cprev">← Anterior</button><button id="cnext">Siguiente →</button></div>
+</div>
+
+<script>
+{
+const R=[
+{id:'tarta-manzana-caramelo',wow:['Hilos de caramelo salado delante de todos','Saca la tarta a la mesa con la nata recién montada y, allí mismo, deja caer hilos de caramelo templado desde una cuchara en alto. Termina con unas escamas de sal. Es el paso 9: hazlo siempre a la vista.'],t:'Tarta de manzana con caramelo salado',cat:'Dulces',ill:'tart',time:'7 h (1 h activa)',diff:'Media',serv:6,mold:16.5,desc:'Sablé, crema pastelera, manzana con canela y el toque final: hilos de caramelo salado.',
+ing:[['Masa sablé',[[125,'g','harina de trigo'],[62.5,'g','mantequilla fría en dados'],[40,'g','azúcar glas'],[25,'g','huevo batido (medio huevo)'],[.25,'','limón (solo la ralladura)'],[1,'pizca','sal']]],
+['Crema pastelera',[[250,'ml','leche entera'],[2,'','yemas'],[40,'g','azúcar'],[20,'g','maicena'],[1.5,'g','gelatina neutra en polvo'],[7.5,'ml','agua fría'],[.5,'cdta','vainilla']]],
+['Manzana',[[2,'','manzanas Golden'],[20,'g','mantequilla'],[20,'g','azúcar moreno'],[.5,'cdta','canela'],[.25,'','limón (solo el zumo)'],[1,'pizca','sal']]],
+['Caramelo salado',[[60,'g','azúcar'],[50,'g','nata para montar, caliente'],[10,'g','mantequilla'],[1,'pizca','sal en escamas, generosa']]],
+['Cobertura',[[100,'g','nata para montar, muy fría'],[1,'cda','azúcar glas'],[null,'','canela para decorar']]]],
+steps:[['Hacer la masa','Mezcla la harina, el azúcar glas, la sal y la ralladura. Añade la mantequilla fría y frota con los dedos hasta que parezca arena. Incorpora el huevo y une sin amasar de más. Envuelve en film y refrigera.',3600],
+['Forrar y congelar','Estira la masa a unos 3 mm, forra el molde, recorta el borde y pincha el fondo con un tenedor. Congélala 20 minutos: así no encoge aunque la hornees sin peso.',1200],
+['Hornear la base','Hornéala directamente desde el congelador a 170 °C durante 23-27 minutos, hasta que esté dorada. Deja que se enfríe del todo.',1500],
+['Cocer la crema','Hidrata la gelatina en el agua fría. Calienta la leche. Bate las yemas con el azúcar y la maicena, vierte la leche caliente poco a poco y devuelve todo al cazo. Cuece a fuego medio sin dejar de remover hasta que espese y dé un par de borbotones.',0],
+['Enfriar la crema','Fuera del fuego, añade la gelatina y la vainilla. Tapa con film a piel y deja que se enfríe en la nevera.',3600],
+['Saltear la manzana','Pela las manzanas y córtalas en dados. Saltéalas a fuego vivo con la mantequilla, el azúcar moreno, la canela, el limón y la sal hasta que estén doradas pero algo firmes. Escúrrelas bien y deja que se enfríen.',480],
+['Caramelo salado','Funde el azúcar en un cazo a fuego medio, sin agua y sin remover, hasta que tenga color ámbar. Aparta del fuego y añade la nata caliente poco a poco, porque burbujea. Después, la mantequilla y la sal. Deja que temple.',0],
+['Montar y refrigerar','Extiende la crema fría sobre la base, reparte la manzana y cúbrela con una capa fina de caramelo templado. Refrigera la tarta.',14400],
+['Nata y efecto WOW','Justo antes de servir, monta la nata con el azúcar glas, decora y espolvorea canela. Termina con hilos de caramelo templado y unas escamas de sal delante de todos.',0]],
+tip:'La nata del caramelo tiene que estar caliente: si está fría, el caramelo se endurece de golpe. Nunca eches caramelo caliente sobre la nata montada. El caramelo aguanta días en la nevera; unos segundos de microondas y listo.'},
+{id:'croissant-gigante',wow:['Brillo de escaparate y crujido en la mesa','Nada más sacarlo del horno, píntalo con un almíbar caliente (50 g de azúcar y 50 g de agua, hervidos 1 minuto): queda brillante como en una pastelería. Llévalo entero a la mesa y córtalo allí con un cuchillo de sierra, para que se oiga crujir y se vean todas las capas.'],t:'Croissant gigante de mantequilla',cat:'Panes y masas',time:'2 días',diff:'Alta',serv:1,batch:{base:2000,opts:[500,1000,1500,2000]},desc:'Un croissant de unos 2,2 kg en crudo, laminado con mantequilla al 84 %, y más cruasanes con los laterales. Salió bien a la primera y se sirvió sin relleno.',
+ing:[['Masa',[[2000,'g','harina de trigo panificable'],[600,'g','leche entera fría'],[500,'g','agua fría'],[200,'g','azúcar'],[40,'g','sal fina'],[30,'g','levadura fresca'],[160,'g','mantequilla sin sal, blanda']]],
+['Para laminar',[[1000,'g','mantequilla Elle & Vire Extra Seca 84 %']]],
+['Para pintar',[[2,'','huevos enteros'],[10,'ml','leche']]]],
+steps:[['Día 1 · Mezclar','Desmenuza la levadura fresca en parte de la leche. Incorpórala a la harina con el azúcar, el resto de la leche, el agua y la sal, y mezcla hasta que no quede harina seca. Si usas levadura instantánea, mézclala directamente con la harina.',0],
+['Amasar','Trabaja la masa hasta que gane cohesión y elasticidad. Incorpora la mantequilla blanda en varias veces. Si la masa se tensa, déjala descansar tapada y continúa.',900],
+['Comprobar la textura','Tiene que quedar uniforme y elástica, sin mantequilla suelta, y estirarse sin romperse enseguida. No la calientes amasando ni le añadas harina para quitarle toda la pegajosidad.',0],
+['Refrigerar','Aplánala sobre una bandeja, tápala bien y guárdala de 8 a 16 horas en la nevera, a unos 4 °C, con espacio para que crezca. Si ya sube deprisa, a la nevera directamente.',28800],
+['Día 2 · Preparar la placa','Saca la mantequilla de laminar 15-20 minutos antes; tiene que ceder sin quebrarse ni ponerse aceitosa. Entre dos papeles de horno, a golpes suaves, estírala en una placa de 35 × 35 cm y unos 9 mm de grosor.',900],
+['Encerrar la mantequilla','Estira la masa fría a unos 37 × 74 cm. Pon la placa sobre una mitad, dobla la otra encima y sella los bordes sin dejar bolsas de aire. El paquete queda de unos 37 × 37 cm. Esto no cuenta como pliegue.',0],
+['Primer pliegue','Estira desde el centro hacia los extremos hasta unos 37 × 95-110 cm y 1 cm de grosor (en la prueba, 37 × 95 cm). Quita la harina sobrante y dobla en tercios, como una carta. Tapa y a la nevera 30-45 minutos.',2700],
+['Segundo pliegue','Gira el paquete 90°, estira igual y vuelve a doblar en tercios. Tapa y a la nevera otros 30-45 minutos.',2700],
+['Tercer pliegue','Gira, estira y dobla por última vez. Nevera 60-90 minutos, hasta que esté fría y relajada. Si encoge, 15-20 minutos más en frío; si la mantequilla se quiebra, deja templar un poco.',3600],
+['Lámina final','Estira toda la masa a 5 mm de grosor uniforme, orientativamente 60 × 150 cm, siempre que la pieza quepa holgada en el horno. Haz pausas en frío si encoge o se ablanda.',0],
+['Cortar','Marca el punto medio de un extremo corto y corta desde ahí hasta las dos esquinas del extremo opuesto. El triángulo central, más o menos la mitad de la lámina, es el gigante; cada lateral es una cuarta parte.',0],
+['Formar','Enrolla el triángulo desde la base hacia la punta, sin apretar, con la punta debajo; un corte de 2-3 cm en el centro de la base ayuda a curvarlo. Con los laterales, más cruasanes; los recortes, apilados sin amasar. Tapa sin presionar.',0],
+['Fermentación final','A 22-24 °C, varias horas, revisando cada 30 minutos: tiene que crecer claramente, verse hinchado y temblar al mover la bandeja. Las piezas pequeñas estarán antes que el gigante.',1800],
+['Pintar y hornear','Calor arriba y abajo, sin ventilador. Pinta con los huevos batidos con la leche, capa fina. 15 minutos a 190 °C y después a 170 °C: el gigante, 45-75 minutos más; las piezas de 700-800 g, 25-40 minutos más. Si se dora demasiado, aluminio holgado; si sigue oscureciendo, baja a 160 °C.',900],
+['Comprobar el interior','Empieza a mirar el gigante hacia los 60 minutos totales y las piezas de 700-800 g hacia los 40. Por detrás o por debajo tiene que verse miga formada, no masa pastosa. Si falta, sigue de 10 en 10 minutos el gigante y de 5 en 5 los pequeños.',600],
+['Enfriar','Sobre una rejilla, bien apoyado y sin tapar mientras esté caliente. El gigante puede tardar varias horas. Mejor recién hecho; para guardarlo, congela porciones bien envueltas.',0]],
+tip:'Levadura: puedes usar 10 g de levadura seca instantánea en lugar de los 30 g de fresca, pero nunca las dos. Si haces una tanda más pequeña, las medidas de estirado y los tiempos de horno de los pasos son los de la tanda de 2 kg: adáptalos al tamaño de tu masa.',
+notes:['Horneado el 11 de noviembre de 2026.','Masa base: 3,45 kg. Placa de mantequilla: 1 kg.','Pieza principal: 2,24 kg en crudo. Otros dos cruasanes de unos 700 y 800 g, y más piezas pequeñas.','Recortes descartados: unos 240 g.','La masa duplicó su volumen en 3 horas de nevera tras el último pliegue.','El gigante quedó más ancho y menos alto de lo previsto.','Se sirvió sin relleno. Un éxito (13 de noviembre).']},
+{id:'pan-de-pueblo',wow:['Un dibujo de harina en la corteza','Antes de hacer el corte, pon sobre el pan una plantilla de papel recortada (una espiga, una inicial) y espolvorea harina con un colador. Retira la plantilla con cuidado: el dibujo sale blanco sobre la corteza dorada. Y al sacarlo del horno, déjalo en silencio un momento: se oye cómo canta al enfriarse.'],t:'Pan de pueblo de masa larga',cat:'Panes y masas',ill:'bread',time:'24 h (30 min activos)',diff:'Media',serv:8,desc:'Corteza que cruje y miga abierta con solo cuatro ingredientes y una noche de nevera.',
+ing:[['Masa',[[500,'g','harina panificable'],[350,'ml','agua fría'],[10,'g','sal'],[3,'g','levadura seca de panadero']]]],
+steps:[['Mezclar','Disuelve la levadura en el agua, añade la harina y mezcla hasta que no quede harina seca. Tapa y deja reposar.',1800],
+['Sal y pliegues','Añade la sal con unas gotas de agua y pellizca la masa para integrarla. Haz 4 tandas de pliegues, una cada 30 minutos: estira un lado de la masa hacia arriba y dóblalo encima, girando el bol.',1800],
+['Nevera','Tapa el bol y guárdalo en la nevera entre 12 y 18 horas. El frío le da sabor y hace la masa más fácil de manejar.',0],
+['Formar','Vuelca la masa sobre la mesa enharinada, forma una bola tensa y déjala en un bol con un paño enharinado, con la costura hacia arriba.',3600],
+['Hornear','Precalienta el horno a 250 °C con una olla de hierro dentro. Pasa el pan a papel de horno, hazle un corte y hornéalo en la olla tapada 20 minutos. Destapa, baja a 220 °C y hornea 20-25 minutos más.',1200],
+['Enfriar','Deja enfriar el pan en una rejilla antes de cortarlo: por dentro todavía se está haciendo.',3600]],
+tip:'Si no tienes olla de hierro, pon una bandeja con agua hirviendo en la parte baja del horno los primeros 15 minutos.'},
+{id:'pizza-casera',wow:['Una burrata que se abre en la mesa','Al sacar la pizza, pon una burrata entera en el centro, sin cortar. Llévala así a la mesa y ábrela allí con un cuchillo para que se derrame la crema sobre la pizza caliente. Un hilo de aceite y pimienta negra recién molida.'],t:'Pizza casera en horno doméstico',cat:'Panes y masas',ill:'pizza',time:'24 h (40 min activos)',diff:'Fácil',serv:2,servLabel:'pizzas',desc:'Masa de un día para otro, bandeja muy caliente y gratinador: borde hinchado sin horno de leña.',
+ing:[['Masa',[[300,'g','harina de fuerza'],[195,'ml','agua'],[6,'g','sal'],[2,'g','levadura seca'],[10,'ml','aceite de oliva']]],
+['Encima',[[150,'g','tomate triturado'],[200,'g','mozzarella fresca, escurrida'],[1,'pizca','orégano'],[null,'','hojas de albahaca'],[1,'cda','aceite de oliva']]]],
+steps:[['Amasar','Mezcla la harina con el agua y la levadura. Añade la sal y el aceite y amasa hasta que la masa esté lisa.',600],
+['Nevera','Divide la masa en bolas, ponlas en un táper aceitado y guárdalas en la nevera 24 horas.',0],
+['Atemperar','Saca las bolas 2 horas antes de hornear. Precalienta el horno al máximo con la bandeja dentro, en la parte baja.',7200],
+['Estirar','Estira con los dedos desde el centro hacia fuera, sin rodillo, dejando el borde algo más grueso. Extiende el tomate con sal y orégano.',0],
+['Hornear','Pasa la pizza a la bandeja caliente y hornéala con el gratinador. Añade la mozzarella a mitad para que no suelte agua.',420],
+['Terminar','Al sacarla, añade la albahaca fresca y un hilo de aceite.',0]],
+tip:'Una piedra o una bandeja de acero precalentada 45 minutos marca la diferencia en la base.'},
+{id:'arroz-a-banda',wow:['Socarrat que se oye','En el último minuto, sube el fuego al máximo hasta que el arroz crepite y huela a tostado, sin que llegue a oler a quemado. Lleva la paella a la mesa y rasca el fondo delante de todos con la cuchara: ese ruido es el socarrat. Con alioli al lado.'],t:'Arroz a banda',cat:'Arroces',ill:'paella',time:'45 min',diff:'Media',serv:4,desc:'Arroz seco de sepia y gambas con un buen fumet. Se sirve con alioli.',
+ing:[['Ingredientes',[[320,'g','arroz bomba'],[1,'l','fumet de pescado caliente'],[300,'g','sepia en dados'],[200,'g','gambas peladas'],[2,'','dientes de ajo picados'],[1,'','tomate maduro rallado'],[1,'cdta','pimentón dulce'],[40,'ml','aceite de oliva'],[1,'pizca','azafrán'],[null,'','sal']]]],
+steps:[['Sofrito','Calienta el aceite en la paella y dora la sepia a fuego fuerte. Añade el ajo y, antes de que se dore, el tomate. Sofríe hasta que el tomate pierda el agua.',600],
+['Arroz','Añade el pimentón, remueve dos segundos para que no se queme y echa el arroz. Nacara 1 minuto.',60],
+['Caldo','Vierte el fumet caliente con el azafrán, prueba de sal y reparte bien el arroz. A partir de aquí no se remueve.',0],
+['Cocción','10 minutos a fuego fuerte y 8 a fuego suave. Reparte las gambas por encima en los últimos 4 minutos.',1080],
+['Reposo','Apaga el fuego, tapa con un paño y deja reposar. Sirve con alioli.',300]],
+tip:'La proporción para paella es de unas tres partes de caldo por una de arroz. Si tu fuego es pequeño, gira la paella de vez en cuando.'},
+{id:'pollo-kung-pao',wow:['Aceite chisporroteante al servir','Sirve el pollo en una fuente con la parte verde de la cebolleta y un par de guindillas por encima. Calienta 2 cucharadas de aceite hasta que humee ligeramente y viértelo sobre la cebolleta delante de todos: chisporrotea y suelta todo el aroma. Con cuidado y con la fuente apoyada en la mesa.'],t:'Pollo kung pao',cat:'Cocina china',ill:'wok',time:'30 min',diff:'Fácil',serv:2,desc:'Salteado de Sichuan con guindillas, pimienta que hormiguea y cacahuetes. Muy rápido una vez cortado todo.',
+ing:[['Pollo',[[400,'g','contramuslo de pollo en dados'],[1,'cda','salsa de soja'],[1,'cdta','maicena']]],
+['Salsa',[[1,'cda','salsa de soja'],[1,'cda','vinagre negro de Chinkiang'],[1,'cda','azúcar'],[1,'cdta','maicena'],[3,'cda','agua']]],
+['Salteado',[[6,'','guindillas secas, en trozos'],[1,'cdta','pimienta de Sichuan'],[3,'','dientes de ajo en láminas'],[10,'g','jengibre en láminas'],[2,'','cebolletas en trozos'],[50,'g','cacahuetes tostados'],[2,'cda','aceite de girasol']]]],
+steps:[['Marinar','Mezcla el pollo con la soja y la maicena y déjalo mientras preparas lo demás.',900],
+['Salsa','Mezcla los ingredientes de la salsa en un vaso. Ten todo cortado y a mano: el salteado va muy rápido.',0],
+['Aromáticos','Calienta el wok a fuego máximo con el aceite. Saltea las guindillas y la pimienta de Sichuan hasta que huelan, sin que se quemen.',20],
+['Pollo','Añade el pollo en una capa, déjalo dorar sin tocarlo 1 minuto y saltéalo hasta que esté hecho. Añade el ajo, el jengibre y la parte blanca de la cebolleta 1 minuto más.',300],
+['Terminar','Echa la salsa removida y saltea hasta que brille y espese. Añade los cacahuetes y la parte verde de la cebolleta. Sirve con arroz blanco.',0]],
+tip:'El vinagre negro se encuentra en supermercados asiáticos; si no tienes, usa vinagre de Módena con unas gotas de soja.'},
+{id:'merluza-salsa-verde',wow:['Gotas de aceite verde','Tritura un buen puñado de perejil con 100 ml de aceite de oliva, calienta la mezcla 1 minuto y cuélala con un paño. Al emplatar, pon unas gotas de ese aceite verde intenso alrededor de la merluza. Si llevas almejas, sírvelas en la cazuela, recién abiertas.'],t:'Merluza en salsa verde',cat:'Pescados',ill:'fish',time:'25 min',diff:'Fácil',serv:4,desc:'Ajo, perejil y el vaivén de la cazuela para ligar la salsa. Con almejas si es día de fiesta.',
+ing:[['Ingredientes',[[4,'','lomos de merluza (unos 170 g cada uno)'],[300,'g','almejas (opcional)'],[4,'','dientes de ajo picados'],[3,'cda','aceite de oliva'],[1,'cda','harina'],[50,'ml','vino blanco'],[200,'ml','fumet de pescado'],[2,'cda','perejil fresco picado'],[null,'','sal']]]],
+steps:[['Almejas','Si usas almejas, déjalas en agua fría con sal para que suelten la arena.',1800],
+['Ajo','En una cazuela baja, calienta el aceite a fuego suave y pocha el ajo sin que tome color.',120],
+['Salsa','Añade la harina y remueve 1 minuto. Echa el vino, deja que se evapore el alcohol e incorpora el fumet poco a poco sin dejar de remover.',60],
+['Merluza','Sala la merluza y colócala con la piel hacia arriba. Añade las almejas. Mueve la cazuela en vaivén para que la gelatina del pescado ligue la salsa.',300],
+['Perejil','Da la vuelta a la merluza, espolvorea el perejil y cuece un poco más. Sirve al momento.',90]],
+tip:'La salsa se liga sola con el movimiento: no la remuevas con cuchara o romperás el pescado.'},
+{id:'brioche',wow:['Corona de azúcar perlado','Después de pintarlo con huevo, cubre la parte de arriba con azúcar perlado (o terrones de azúcar machacados) antes de hornear. Sale con una costra blanca y crujiente. Ábrelo con las manos en la mesa, sin cuchillo: la miga se deshilacha en hebras.'],t:'Brioche de cafetería',cat:'Dulces',ill:'brioche',time:'4 h (30 min activos)',diff:'Media',serv:8,servLabel:'rebanadas',moldR:[25,11],desc:'Esponjoso, brillante y con mucha mantequilla. Para tostadas, torrijas o solo.',
+ing:[['Masa',[[250,'g','harina de fuerza'],[30,'g','azúcar'],[5,'g','sal'],[5,'g','levadura seca'],[2,'','huevos'],[60,'ml','leche templada'],[100,'g','mantequilla blanda en dados']]],['Para pintar',[[1,'','huevo batido']]]],
+steps:[['Amasar','Amasa la harina, el azúcar, la sal, la levadura, los huevos y la leche hasta que la masa esté elástica.',600],
+['Mantequilla','Añade la mantequilla poco a poco, sin echar más hasta que la anterior se integre. Sigue amasando hasta que la masa se despegue de las paredes; que esté algo pegajosa es normal.',0],
+['Primer levado','Tapa y deja que doble su volumen.',6000],
+['Formar','Divide en 3 bolas iguales, bolea y colócalas juntas en el molde de plum cake engrasado. Deja que leve hasta que asome por el borde.',3600],
+['Hornear','Pinta con huevo batido y hornea a 180 °C. Si se dora demasiado, cúbrelo con papel de aluminio.',1680],
+['Enfriar','Desmolda y deja que se enfríe en una rejilla antes de cortarlo.',0]],
+tip:'Con la masa del día anterior, guardada en la nevera tras el primer levado, el brioche sabe todavía mejor.'}
+];
+const LABS=[
+ {id:'panettone',t:'Panettone',status:'En marcha',stagesLabel:'Etapas',stages:['Masa madre','Primer amasado','Segundo amasado','Horneado'],cur:0,
+  next:'Revisar la masa madre al cumplir las 36 horas de reposo.',due:'2026-12-12T09:10',
+  log:[
+   {d:'2026-12-10',h:'21:10',k:'Inicio',c:'v',t:'Empieza la masa madre',p:'Mezclamos en un recipiente la harina de fuerza y el agua hasta que la mezcla quede homogénea. Lo dejamos reposar tapado 36 horas.',ch:[['Harina de fuerza','55 g'],['Agua','55 g'],['Reposo','36 h, tapado']]}
+  ]}
+];
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const mins=r=>{const m=r.time.match(/(\d+)\s*(día|h|min)/);return m?(m[2]==='día'?+m[1]*1440:m[2]==='h'?+m[1]*60:+m[1]):0};
+const short=r=>r.time.split(' (')[0];
+const SWEET=['Dulces'];
+const PUB={'tarta-manzana-caramelo':'2026-12-09','croissant-gigante':'2026-12-11'};
+const fd=(s,o)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',o||{weekday:'long',day:'numeric',month:'long'})};
+const toDate=(d,h)=>{const [y,m,dd]=d.split('-').map(Number),[H,M]=(h||'0:0').split(':').map(Number);return new Date(y,m-1,dd,H,M)};
+
+/* Dibujos a boli */
+const DP={
+ 'Dulces':'<path d="M8 38h48v-12L8 38z"/><path d="M8 38L40 14l16 12"/><path d="M14 35l42-4"/><circle cx="40" cy="10" r="3.5"/><path d="M40 6c2-3 5-3 7-2"/>',
+ 'Panes y masas':'<path d="M6 36c0-14 12-22 26-22s26 8 26 22c0 4-12 6-26 6S6 40 6 36z"/><path d="M18 24l6 6M30 20l6 6M42 24l6 6"/>',
+ 'Arroces':'<ellipse cx="32" cy="28" rx="24" ry="10"/><path d="M8 28H2M56 28h6"/><path d="M20 26c2-2 4-2 6 0M36 31c2-2 4-2 6 0"/><circle cx="30" cy="24" r="1.5"/><circle cx="44" cy="25" r="1.5"/><circle cx="24" cy="31" r="1.5"/>',
+ 'Cocina china':'<path d="M8 24h48c0 10-10 16-24 16S8 34 8 24z"/><path d="M24 40l-2 4h20l-2-4"/><path d="M36 20L56 4M40 21L60 8"/><path d="M18 21c4-4 8-4 12 0"/>',
+ 'Pescados':'<path d="M6 26c8-10 26-12 40 0-14 12-32 10-40 0z"/><path d="M46 26l12-8v16z"/><circle cx="16" cy="24" r="1.6"/><path d="M28 18c2 4 2 12 0 16"/>',
+ 'lab':'<path d="M18 12h28v4c4 2 6 6 6 10v14c0 3-2 5-5 5H17c-3 0-5-2-5-5V26c0-4 2-8 6-10z"/><path d="M18 7h28v5H18z"/><path d="M13 30c6-3 13 3 19 0s13-3 19 0"/><circle cx="24" cy="37" r="1.6"/><circle cx="35" cy="39" r="2.2"/><circle cx="42" cy="35" r="1.3"/>'
+};
+const doo=(k,hl=true)=>`<svg class="doo" viewBox="0 0 64 48" aria-hidden="true">${hl?'<ellipse cx="36" cy="30" rx="22" ry="11" fill="var(--hl)"/>':''}<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">${DP[k]||''}</g></svg>`;
+const ARROW='<svg class="arrow" viewBox="0 0 56 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" filter="url(#rough)"><path d="M3 8c14 14 30 16 48 10"/><path d="M42 11l9 7-10 5"/></g></svg>';
+
+/* Qué cocino hoy */
+let pt=60,pk='all',pi=0;
+function pick(){
+  const L=R.filter(r=>mins(r)<=pt&&(pk==='all'||(pk==='dulce')===SWEET.includes(r.cat)));
+  if(!L.length){$('#res').innerHTML='<p class="hand" style="font-size:26px;margin:0">Con ese tiempo no tengo nada de eso todavía… ¡prueba con más tiempo!</p>';return}
+  const r=L[pi%L.length];
+  $('#res').innerHTML=`${ARROW}<div><a class="t" href="#${r.id}">${r.t}</a><span class="tw">${short(r)} · ${r.diff.toLowerCase()}</span>${r.wow?`<span class="wowl">✦ wow: ${r.wow[0].toLowerCase()}</span>`:''}</div>${L.length>1?`<button id="other">otra idea (${pi%L.length+1}/${L.length})</button>`:''}`;
+}
+function opts(id,set){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);set(b.dataset.v);pi=0;pick()})}
+opts('#pt',v=>pt=+v);opts('#pk',v=>pk=v);
+$('#res').addEventListener('click',e=>{if(e.target.id==='other'){pi++;pick()}});
+pick();
+
+/* Últimas entradas */
+function feed(){
+  const it=[];
+  for(const L of LABS){const e=L.log[L.log.length-1];it.push({d:e.d,h:e.h,k:'Cooking lab live · '+L.t,t:e.t,p:e.p,href:'#lab'})}
+  for(const id in PUB){const r=R.find(x=>x.id===id);it.push({d:PUB[id],h:'00:00',k:'Receta nueva · '+r.cat.toLowerCase(),t:r.t,p:r.desc,href:'#'+id})}
+  it.sort((a,b)=>toDate(b.d,b.h)-toDate(a.d,a.h));
+  $('#feed').innerHTML=it.map(x=>{const [y,m,d]=x.d.split('-').map(Number);return `<article><div class="date"><b>${d}</b>${new Date(y,m-1,d).toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</div><div><span class="k hand" style="font-size:22px">${x.k}</span><h3><a href="${x.href}">${x.t}</a></h3><p>${x.p}</p></div></article>`}).join('');
+}
+feed();
+
+/* Índice */
+const CATS=['Todas',...new Set(R.map(r=>r.cat))];
+let cat='Todas',q='';
+function idx(){
+  $('#cats').innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c.toLowerCase()}</button>`).join('');
+  const n=norm(q.trim());
+  const L=R.filter(r=>(cat==='Todas'||r.cat===cat)&&(!n||norm(r.t+' '+r.desc+' '+r.cat+' '+r.ing.flatMap(g=>g[1].map(i=>i[2])).join(' ')).includes(n)));
+  if(!L.length){$('#idx').innerHTML='<p class="hand" style="font-size:26px">Nada con eso… prueba con otro ingrediente.</p>';return}
+  const G=[...new Set(L.map(r=>r.cat))];
+  $('#idx').innerHTML=G.map(g=>`<div><div class="grp">${doo(g)}<h3>${g}</h3></div><ul class="idx">${L.filter(r=>r.cat===g).map(r=>`<li><a href="#${r.id}"><span class="n">${r.t}</span>${PUB[r.id]?'<span class="new">¡nueva!</span>':''}<span class="d"></span><span class="m tw">${short(r)}</span></a></li>`).join('')}</ul></div>`).join('');
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;idx()});
+$('#q').addEventListener('input',e=>{q=e.target.value;idx()});
+idx();
+
+/* Receta */
+const FR={.25:'¼',.5:'½',.75:'¾'},FRU=['','cdta','cda','pizca','l'];
+function num(v,u){
+  if(FRU.includes(u)&&v<10){const w=Math.floor(v+.04),d=Math.round((v-w)*4)/4;if(d>=1)return String(w+1);if(d===0)return String(w||'¼');return (w?w+' ':'')+FR[d]}
+  v=v>=100?Math.round(v):v>=10?Math.round(v*2)/2:Math.round(v*10)/10;
+  return v.toLocaleString('es-ES');
+}
+const dur=s=>s>=3600?(s%3600?Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min':s/3600+' h'):s>=60?Math.round(s/60)+' min':s+' s';
+const MOLDS=[14,16.5,18,20,22,24];
+let cur=null,f=1;
+const RECTS=[[20,10],[25,11],[28,11],[30,11]];
+let cm=null;
+const cmf=v=>String(v).replace('.',',');
+const inp=(id,v)=>`<input id="${id}" type="number" min="8" max="40" step="0.5" value="${v}" style="width:3.6em;min-height:36px;font:700 22px Caveat,cursive;color:var(--pen);border:0;border-bottom:2px solid var(--ink);background:transparent">`;
+function setF(){f=cur.mold?(cm/cur.mold)**2:(cm[0]*cm[1])/(cur.moldR[0]*cur.moldR[1])}
+function ings(){
+  const sv=Math.max(1,Math.round(cur.serv*f)),M=cur.mold||cur.moldR||cur.batch;
+  $('#stepw').hidden=!!M;
+  if(cur.mold){
+    $('#svl').textContent='';
+    $('#molds').innerHTML=`<span class="tw">molde redondo:</span>${MOLDS.map(m=>`<button aria-pressed="${m===cm}" data-m="${m}">${cmf(m)} cm</button>`).join('')}<label class="tw" style="display:inline-flex;align-items:center;gap:6px">otro: ${inp('md',cm)} cm</label>`;
+    $('#mold').innerHTML=`Cantidades para un molde de <b>${cmf(cm)} cm</b> → salen unas ${sv} porciones${cm!==cur.mold?` <span class="tw">(receta original: ${cmf(cur.mold)} cm)</span>`:''}`;
+  }else if(cur.moldR){
+    $('#svl').textContent='';
+    $('#molds').innerHTML=`<span class="tw">molde de plum cake:</span>${RECTS.map(m=>`<button aria-pressed="${m[0]===cm[0]&&m[1]===cm[1]}" data-r="${m}">${m[0]}×${m[1]} cm</button>`).join('')}<label class="tw" style="display:inline-flex;align-items:center;gap:6px">otro: ${inp('ml',cm[0])} × ${inp('mw',cm[1])} cm</label>`;
+    const o=cur.moldR;
+    $('#mold').innerHTML=`Cantidades para un molde de <b>${cmf(cm[0])}×${cmf(cm[1])} cm</b> → salen unas ${sv} ${cur.servLabel||'porciones'}${cm[0]!==o[0]||cm[1]!==o[1]?` <span class="tw">(receta original: ${o[0]}×${o[1]} cm)</span>`:''}`;
+  }else if(cur.batch){
+    const B=cur.batch,v=Math.round(f*B.base),kg=g=>g>=1000?(g/1000).toLocaleString('es-ES')+' kg':g+' g';
+    $('#svl').textContent='';
+    $('#molds').innerHTML=`<span class="tw">tanda con:</span>${B.opts.map(o=>`<button aria-pressed="${o===v}" data-b="${o}">${kg(o)}</button>`).join('')}<span class="tw">de harina</span>`;
+    $('#mold').innerHTML=`Cantidades para una tanda con <b>${kg(v)}</b> de harina${v!==B.base?` <span class="tw">(las medidas de estirado y los tiempos son para ${kg(B.base)})</span>`:''}`;
+  }else{$('#molds').innerHTML='';$('#mold').textContent='';$('#sv').textContent=sv;$('#svl').textContent=cur.servLabel||'raciones'}
+  $('#ings').innerHTML=cur.ing.map((g,gi)=>`${cur.ing.length>1?`<p class="ig">${g[0]}</p>`:''}<ul class="ings">${g[1].map((i,ii)=>`<li><label><input type="checkbox" id="i${gi}-${ii}"><span class="q">${i[0]==null?'':num(i[0]*f,i[1])+(i[1]?' '+i[1]:'')}</span><span>${i[2]}</span></label></li>`).join('')}</ul>`).join('');
+}
+const clampV=(v,d)=>Math.min(40,Math.max(8,Math.round((parseFloat(String(v).replace(',','.'))||d)*2)/2));
+$('#molds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b){f=b.dataset.b/cur.batch.base;ings();return}cm=b.dataset.m?+b.dataset.m:b.dataset.r.split(',').map(Number);setF();ings()});
+$('#molds').addEventListener('change',e=>{const id=e.target.id;if(id==='md')cm=clampV(e.target.value,cur.mold);else if(id==='ml')cm=[clampV(e.target.value,cm[0]),cm[1]];else if(id==='mw')cm=[cm[0],clampV(e.target.value,cm[1])];else return;setF();ings()});
+$('#minus').addEventListener('click',()=>{const s=Math.round(cur.serv*f);if(s>1){f=(s-1)/cur.serv;ings()}});
+$('#plus').addEventListener('click',()=>{const s=Math.round(cur.serv*f);if(s<40){f=(s+1)/cur.serv;ings()}});
+function marks(){let first=true;for(const li of $('#steps').children){li.classList.toggle('now',first&&!li.classList.contains('done'));if(!li.classList.contains('done'))first=false}}
+$('#steps').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;li.classList.toggle('done');marks()});
+function detail(r){
+  cur=r;f=1;cm=r.mold||(r.moldR?[...r.moldR]:null);
+  $('#dcat').textContent=r.cat.toLowerCase()+(PUB[r.id]?' · apuntada el '+fd(PUB[r.id],{day:'numeric',month:'long',year:'numeric'}):'');
+  $('#dt').textContent=r.t;$('#dd').textContent=r.desc;$('#ddoo').innerHTML=doo(r.cat);
+  $('#df').textContent=`${r.time} · dificultad ${r.diff.toLowerCase()} · ${r.steps.length} pasos`;
+  ings();
+  $('#steps').innerHTML=r.steps.map(s=>`<li><div><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<span class="tm">⏲ ${dur(s[2])}</span>`:''}</div></li>`).join('');
+  marks();
+  $('#wow').innerHTML=r.wow?`<div class="wow"><span class="stamp">¡WOW!</span><h3>${r.wow[0]}</h3><p>${r.wow[1]}</p></div>`:'';
+  $('#tip').innerHTML='<b>Truco:</b> '+r.tip;
+  $('#notes').innerHTML=r.notes?`<div class="lognote tape"><h3>Apuntes de la primera vez</h3><ul>${r.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:'';
+  document.title=r.t+' · La cocina de Alejandro';
+}
+
+/* Modo cocina */
+let ci=0,tLeft=0,tInt=null,ac=null,lock=null;
+function beep(){try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+k*.35;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+const mmss=s=>(s>=3600?Math.floor(s/3600)+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function stopT(){clearInterval(tInt);tInt=null}
+const CS=()=>cur.wow&&cur.id!=='tarta-manzana-caramelo'?cur.steps.concat([['¡Efecto WOW! '+cur.wow[0],cur.wow[1],0]]):cur.steps;
+function timerUI(){
+  const s=CS()[ci];
+  if(!s[2]){$('#ctimer').innerHTML='';return}
+  $('#ctimer').innerHTML=`<div class="timer"><output id="tout">${mmss(tLeft)}</output><button id="tgo">${tInt?'Pausar':tLeft<s[2]&&tLeft>0?'Seguir':'Iniciar'}</button><button id="trst">Reiniciar</button>${tLeft===0?'<span class="done">¡Tiempo!</span>':''}</div>`;
+}
+function cook(){
+  const S=CS(),s=S[ci],n=S.length;
+  $('#cnum').textContent=`${cur.t} · paso ${ci+1} de ${n}`;$('#cbar').style.width=((ci+1)/n*100)+'%';
+  $('#ct').textContent=s[0];$('#cp').textContent=s[1];
+  stopT();tLeft=s[2];timerUI();
+  $('#cprev').disabled=ci===0;$('#cnext').textContent=ci===n-1?'¡Terminado!':'Siguiente →';
+}
+$('#ctimer').addEventListener('click',e=>{
+  const s=CS()[ci];
+  if(e.target.id==='tgo'){
+    if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}}
+    if(tInt){stopT()}else{if(tLeft===0)tLeft=s[2];tInt=setInterval(()=>{tLeft--;if(tLeft<=0){tLeft=0;stopT();beep();timerUI()}else $('#tout').textContent=mmss(tLeft)},1000)}
+    timerUI();
+  }else if(e.target.id==='trst'){stopT();tLeft=s[2];timerUI()}
+});
+async function openCook(){
+  const L=[...$('#steps').children];ci=Math.max(0,L.findIndex(li=>!li.classList.contains('done')));
+  $('#cook').hidden=false;document.body.style.overflow='hidden';cook();$('#cnext').focus();
+  try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+}
+function closeCook(){stopT();$('#cook').hidden=true;document.body.style.overflow='';try{lock&&lock.release()}catch(e){}lock=null}
+$('#cookbtn').addEventListener('click',openCook);
+$('#cclose').addEventListener('click',closeCook);
+$('#cprev').addEventListener('click',()=>{if(ci>0){ci--;cook()}});
+$('#cnext').addEventListener('click',()=>{const L=$('#steps').children;L[ci]&&L[ci].classList.add('done');marks();if(ci<CS().length-1){ci++;cook()}else closeCook()});
+document.addEventListener('keydown',e=>{if($('#cook').hidden)return;if(e.key==='Escape')closeCook();else if(e.key==='ArrowRight')$('#cnext').click();else if(e.key==='ArrowLeft')$('#cprev').click()});
+
+/* Cooking lab live */
+let labSel=LABS[0].id;
+const span=ms=>{const m=Math.floor(Math.abs(ms)/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return (d?d+' d ':'')+(d||h?h+' h ':'')+mm+' min'};
+const hms=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function due(L){const now=new Date();if(!L.due)return null;const [dd,hh]=L.due.split('T'),d=toDate(dd,hh);return d>now?{lbl:'Siguiente paso en',v:hms(d-now)}:{lbl:'Siguiente paso:',v:'¡Ya toca!',x:'desde hace '+span(now-d)}}
+function tick(){
+  const L=LABS.find(x=>x.id===labSel),C=LABS[0],now=new Date();
+  const a=due(L);
+  if($('#cd')){$('#cd').innerHTML=a?`<span class="lbl">${a.lbl}</span><b>${a.v}</b>${a.x?`<span class="tw">${a.x}</span>`:''}<p class="nx hand">${L.next}</p>`:`<p class="nx hand">${L.next}</p>`}
+  $('#since').textContent=`Lleva en marcha ${span(now-toDate(L.log[0].d,L.log[0].h))}.`;
+  const b=due(C),last=C.log[C.log.length-1];
+  $('#labcard').innerHTML=`<div class="top">${doo('lab')}<div><p class="live" style="margin:0">en marcha</p><h2>Cooking lab live</h2></div></div><p class="now hand">Ahora fermentando: <b>${C.t}</b></p><p class="tw" style="margin:0;color:var(--ink)">Etapa ${C.cur+1} de ${C.stages.length}: ${C.stages[C.cur].toLowerCase()}</p>${b?`<div class="cd"><span class="tw">${b.lbl.toLowerCase()}</span><b>${b.v}</b></div>`:''}<p style="margin:0 0 8px">Último apunte: ${last.t.toLowerCase()}.</p><a href="#lab">Abrir el diario →</a>`;
+}
+function lab(){
+  const L=LABS.find(x=>x.id===labSel),days=[...new Set(L.log.map(e=>e.d))];
+  $('#ltabs').hidden=LABS.length<2;
+  $('#ltabs').innerHTML=LABS.map(x=>`<button aria-pressed="${x.id===labSel}" data-l="${x.id}">${x.t}</button>`).join('');
+  $('#exp').innerHTML=`<div class="exph"><h2>${L.t}</h2>${doo('lab')}</div>
+    <div class="track" style="--n:${L.stages.length}">${L.stages.map((s,i)=>`<span class="${i<L.cur?'done':i===L.cur?'on':''}">${s}</span>`).join('')}</div>`
+    +days.map(d=>`<h3 class="day"><span class="mk">Día ${days.indexOf(d)+1}</span> · ${fd(d)}</h3>`+L.log.filter(e=>e.d===d).map(e=>`<div class="ent"><time>${e.h}</time><div><span class="k">${e.k}</span><h3>${e.t}</h3><p>${e.p}</p>${e.ch?`<dl class="data">${e.ch.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`:''}</div></div>`).join('')).join('');
+  tick();
+}
+$('#ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labSel=b.dataset.l;lab()});
+lab();const labTimer=setInterval(tick,1000);
+
+/* Navegación */
+function route(){
+  const h=location.hash.slice(1),r=R.find(x=>x.id===h);
+  if(!$('#cook').hidden)closeCook();
+  $('#home').hidden=!!r||h==='lab';$('#detail').hidden=!r;$('#lab').hidden=h!=='lab';
+  const nav=r||h==='recetas'?'recetas':h==='lab'?'lab':'home';
+  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.n===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(r){detail(r);window.scrollTo(0,0)}
+  else if(h==='lab'){document.title='Cooking lab live · La cocina de Alejandro';window.scrollTo(0,0)}
+  else{document.title='La cocina de Alejandro';const el=h&&document.getElementById(h);el?el.scrollIntoView():window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
