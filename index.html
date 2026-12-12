@@ -258,7 +258,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </main>
 
-<footer style="padding:40px 0 34px;margin-top:40px;border-top:2px dashed var(--mute)"><p class="tw" style="margin:0">La cocina de Alejandro · cuaderno abierto desde diciembre de 2026 · <span id="upd">última actualización: 11 de diciembre de 2026, 08:56</span></p></footer>
+<footer style="padding:40px 0 34px;margin-top:40px;border-top:2px dashed var(--mute)"><p class="tw" style="margin:0">La cocina de Alejandro · cuaderno abierto desde diciembre de 2026 · <span id="upd">última actualización: 12 de diciembre de 2026, 10:24</span></p></footer>
 </div>
 
 <style>
@@ -384,9 +384,10 @@ tip:'Con la masa del día anterior, guardada en la nevera tras el primer levado,
 ];
 const LABS=[
  {id:'panettone',t:'Panettone',status:'En marcha',stagesLabel:'Etapas',stages:['Masa madre','Primer amasado','Segundo amasado','Horneado'],cur:0,
-  next:'Revisar la masa madre al cumplir las 36 horas de reposo.',due:'2026-12-12T09:10',
+  next:'Esperar a que la masa madre doble su volumen y apuntar cuánto tarda; después, el siguiente refresco.',
   log:[
-   {d:'2026-12-10',h:'21:10',k:'Inicio',c:'v',t:'Empieza la masa madre',p:'Mezclamos en un recipiente la harina de fuerza y el agua hasta que la mezcla quede homogénea. Lo dejamos reposar tapado 36 horas.',ch:[['Harina de fuerza','55 g'],['Agua','55 g'],['Reposo','36 h, tapado']]}
+   {d:'2026-12-10',h:'21:10',k:'Inicio',c:'v',t:'Empieza la masa madre',p:'Mezclamos en un recipiente la harina de fuerza y el agua hasta que la mezcla quede homogénea. Lo dejamos reposar tapado 36 horas.',ch:[['Harina de fuerza','55 g'],['Agua','55 g'],['Reposo','36 h, tapado']]},
+   {d:'2026-12-12',h:'10:24',k:'Refresco',c:'d',t:'Primer refresco',p:'Refrescamos a partes iguales: masa madre, harina de fuerza y agua. Para darle calor, la dejamos dentro del microondas apagado, junto a un vaso de agua recién calentada.',ch:[['Masa madre','40 g'],['Harina de fuerza','40 g'],['Agua','40 g'],['Proporción','1:1:1'],['Dónde','microondas apagado con agua caliente']]}
   ]}
 ];
 const $=s=>document.querySelector(s);
@@ -561,7 +562,7 @@ function lab(){
   $('#ltabs').innerHTML=LABS.map(x=>`<button aria-pressed="${x.id===labSel}" data-l="${x.id}">${x.t}</button>`).join('');
   $('#exp').innerHTML=`<div class="exph"><h2>${L.t}</h2>${doo('lab')}</div>
     <div class="track" style="--n:${L.stages.length}">${L.stages.map((s,i)=>`<span class="${i<L.cur?'done':i===L.cur?'on':''}">${s}</span>`).join('')}</div>`
-    +days.map(d=>`<h3 class="day"><span class="mk">Día ${days.indexOf(d)+1}</span> · ${fd(d)}</h3>`+L.log.filter(e=>e.d===d).map(e=>`<div class="ent"><time>${e.h}</time><div><span class="k">${e.k}</span><h3>${e.t}</h3><p>${e.p}</p>${e.ch?`<dl class="data">${e.ch.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`:''}</div></div>`).join('')).join('');
+    +days.map(d=>`<h3 class="day"><span class="mk">Día ${Math.round((toDate(d)-toDate(days[0]))/864e5)+1}</span> · ${fd(d)}</h3>`+L.log.filter(e=>e.d===d).map(e=>`<div class="ent"><time>${e.h}</time><div><span class="k">${e.k}</span><h3>${e.t}</h3><p>${e.p}</p>${e.ch?`<dl class="data">${e.ch.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`:''}</div></div>`).join('')).join('');
   tick();
 }
 $('#ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;labSel=b.dataset.l;lab()});
